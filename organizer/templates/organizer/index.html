@@ -1,0 +1,41 @@
+{% extends "organizer/base.html" %}
+
+{% block title %}File Organizer{% endblock %}
+
+<!-- /Users/nayansuhagiya/Downloads -->
+{% block content %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="card-title mb-4">📂 Django File Organizer</h1>
+
+          <form method="post" class="needs-validation" novalidate>
+            {% csrf_token %}
+            <div class="mb-3">
+              {{ form.as_p }}
+            </div>
+
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary">Organize</button>
+              <a href="{% url 'undo' %}" class="btn btn-outline-secondary">Undo Last Action</a>
+            </div>
+          </form>
+
+          {% if messages %}
+            <div class="mt-4">
+              {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:"info" }} alert-dismissible fade show" role="alert">
+                  {{ message }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
